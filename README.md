@@ -1,43 +1,126 @@
-# Astro Starter Kit: Minimal
+# Aivoric AI - Astro 5.0 Enterprise Automation Website
 
-```sh
-npm create astro@latest -- --template minimal
+🚀 Modern, high-performance website for Aivoric AI built with Astro 5.0 and Tailwind CSS.
+
+## 🎯 Features
+
+- ✨ **Mobile-First Design** with "Diet Mode" optimizations
+- 🎨 **Glassmorphism UI** with premium dark theme
+- 🌊 **Smooth Scroll** powered by Lenis
+- 🎬 **GSAP Animations** with ScrollTrigger
+- 💬 **WhatsApp Chat Simulations** for product demos
+- 📱 **Fully Responsive** across all devices
+- ⚡ **Optimized Performance** with lazy loading
+
+## 🛠️ Tech Stack
+
+- **Framework**: Astro 5.0
+- **Styling**: Tailwind CSS with custom theme
+- **Animations**: GSAP + ScrollTrigger
+- **Smooth Scroll**: Lenis
+- **Icons**: Lucide Icons
+- **Fonts**: Clash Display, JetBrains Mono
+
+## 🚀 Quick Start
+
+### Prerequisites
+- Node.js 18+ 
+- npm or pnpm
+
+### Installation
+
+```bash
+# Install dependencies
+npm install
+
+# Start dev server
+npm run dev
+
+# Build for production
+npm run build
+
+# Preview production build
+npm run preview
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## 📂 Project Structure
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```
+src/
+├── layouts/
+│   └── Layout.astro          # Base layout with SEO
+├── components/
+│   ├── Canvas/
+│   │   └── NeuralOrb.astro   # Particle animation
+│   ├── Navbar/
+│   │   ├── TopBar.astro      # Top navigation
+│   │   └── FloatingDock.astro # Bottom dock nav
+│   ├── Sections/
+│   │   ├── Hero.astro        # Hero section
+│   │   ├── EcosystemChat.astro # WhatsApp demos
+│   │   ├── Timeline.astro    # Workflow timeline
+│   │   ├── Portfolio.astro   # Project showcase
+│   │   ├── PricingComparison.astro # Pricing
+│   │   └── FinalCTA.astro    # Call to action
+│   └── UI/
+│       ├── Footer.astro
+│       ├── LoginModal.astro
+│       └── Preloader.astro
+├── pages/
+│   └── index.astro           # Main page
+└── styles/
+    └── global.css            # Global styles + Tailwind
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## 🎨 Customization
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+### Colors
+Edit `tailwind.config.mjs`:
+```js
+colors: {
+    void: '#050A14',    // Background
+    neon: '#00F0FF',    // Primary accent
+    platinum: '#E0E0E0', // Text
+}
+```
 
-Any static assets, like images, can be placed in the `public/` directory.
+### Mobile Breakpoint
+Edit `src/styles/global.css`:
+```css
+@media (max-width: 768px) { /* Your mobile styles */ }
+```
 
-## 🧞 Commands
+## 📱 Mobile Optimizations
 
-All commands are run from the root of the project, from a terminal:
+- Navigation buttons: `3.5rem` (reduced from 4rem)
+- Dock width: `95%` on mobile
+- Typography capped: `2.5rem` max on mobile
+- Hero buttons: Full width on mobile
+- Reduced padding for better thumb reach
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## 🚢 Deployment
 
-## 👀 Want to learn more?
+### Vercel (Recommended)
+```bash
+npm run build
+# Push to GitHub and connect to Vercel
+```
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+### Netlify
+```bash
+npm run build
+# Deploy dist/ folder
+```
+
+## 📄 License
+
+Copyright © 2026 Aivoric AI. All rights reserved.
+
+## 🤝 Contact
+
+- WhatsApp: [+62 858-0415-5383](https://wa.me/6285804155383)
+- Email: deapnvelkang@gmail.com
+
+---
+
+Built with 💙 using Astro 5.0
