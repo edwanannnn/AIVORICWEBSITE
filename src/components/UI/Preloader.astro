@@ -1,0 +1,38 @@
+---
+// Preloader Component
+---
+
+<div
+    id="preloader"
+    class="fixed inset-0 bg-void z-[100] flex flex-col items-center justify-center"
+>
+    <div class="font-mono text-neon text-xs mb-4 animate-pulse tracking-widest">
+        INITIALIZING AIVORIC OS...
+    </div>
+    <div class="w-64 h-1 bg-gray-800 rounded-full overflow-hidden">
+        <div
+            id="loader-bar"
+            class="h-full bg-neon w-0 shadow-[0_0_15px_#00F0FF] transition-all duration-1000"
+        >
+        </div>
+    </div>
+</div>
+
+<script>
+    window.addEventListener("load", () => {
+        const loader = document.getElementById("preloader");
+        const loaderBar = document.getElementById("loader-bar");
+
+        // Simulate Loading
+        setTimeout(() => {
+            if (loaderBar) loaderBar.style.width = "100%";
+        }, 100);
+
+        setTimeout(() => {
+            if (loader) {
+                loader.style.opacity = "0";
+                setTimeout(() => loader.remove(), 500);
+            }
+        }, 1000);
+    });
+</script>

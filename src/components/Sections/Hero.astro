@@ -1,0 +1,73 @@
+---
+// Hero Section with Neural Canvas Background
+import NeuralOrb from "../Canvas/NeuralOrb.astro";
+---
+
+<section
+    id="hero"
+    class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20"
+>
+    <NeuralOrb />
+    <div
+        class="absolute inset-0 bg-gradient-to-t from-void via-void/50 to-void z-10"
+    >
+    </div>
+
+    <div class="relative z-20 text-center px-6 max-w-5xl mx-auto">
+        <div
+            class="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-neon/30 bg-black/50 backdrop-blur-md mb-8 animate-fade-in-up"
+        >
+            <span class="relative flex h-2 w-2">
+                <span
+                    class="animate-ping absolute inline-flex h-full w-full rounded-full bg-neon opacity-75"
+                ></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-neon"
+                ></span>
+            </span>
+            <span
+                class="font-mono text-[10px] md:text-xs text-neon tracking-[0.2em] uppercase"
+                >Enterprise Automation v2.0</span
+            >
+        </div>
+
+        <h1
+            class="text-5xl md:text-7xl lg:text-8xl font-bold leading-[1.1] tracking-tight mb-8"
+        >
+            <span class="block text-white reveal-text"
+                >Jangan Biarkan Chat Masuk</span
+            >
+            <span
+                class="block text-transparent bg-clip-text bg-gradient-to-r from-neon via-white to-neon text-glow reveal-text"
+                >Menjadi Uang Hilang.</span
+            >
+        </h1>
+
+        <p
+            class="font-mono text-gray-400 text-sm md:text-lg max-w-3xl mx-auto mb-12 leading-relaxed reveal-text"
+        >
+            AI Salesman yang tidak pernah tidur, tidak pernah lupa <span
+                class="text-neon">follow-up</span
+            >, dan selalu closing penjualan 24/7 tanpa henti.
+        </p>
+
+        <div
+            class="flex flex-col md:flex-row gap-4 justify-center items-center reveal-text"
+        >
+            <button
+                onclick="lenis.scrollTo('#pricing')"
+                class="hero-btn group relative px-8 py-4 bg-neon text-void font-bold text-sm tracking-widest hover:bg-white transition-all duration-300 rounded-sm shadow-[0_0_20px_rgba(0,240,255,0.4)]"
+            >
+                <span class="flex items-center gap-2"
+                    >LIHAT HARGA <i data-lucide="arrow-right" class="w-4 h-4"
+                    ></i></span
+                >
+            </button>
+            <button
+                onclick="lenis.scrollTo('#showcase')"
+                class="hero-btn group px-8 py-4 bg-transparent border border-gray-700 text-gray-300 font-mono text-sm tracking-widest hover:border-neon hover:text-neon transition-all duration-300 rounded-sm"
+            >
+                EXPLORE PORTFOLIO
+            </button>
+        </div>
+    </div>
+</section>

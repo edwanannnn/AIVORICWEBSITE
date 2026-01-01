@@ -1,0 +1,104 @@
+---
+// FloatingDock - Bottom Navigation with Mobile Diet Mode
+---
+
+<nav
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-end gap-2 md:gap-6 p-4 rounded-2xl glass-panel border-glow transition-all duration-500 w-[90%] md:w-auto justify-center"
+    id="dock"
+>
+    <!-- Home -->
+    <button
+        onclick="lenis.scrollTo('#hero')"
+        class="flex flex-col items-center gap-1 p-2 rounded-xl hover:bg-white/5 transition-all group w-16"
+    >
+        <i
+            data-lucide="home"
+            class="w-6 h-6 text-platinum group-hover:text-neon transition-colors group-hover:-translate-y-1"
+        ></i>
+        <span
+            class="text-[10px] font-mono text-gray-500 group-hover:text-neon uppercase tracking-widest transition-colors"
+            >Home</span
+        >
+    </button>
+
+    <!-- Services -->
+    <button
+        onclick="lenis.scrollTo('#ecosystem')"
+        class="flex flex-col items-center gap-1 p-2 rounded-xl hover:bg-white/5 transition-all group w-16"
+    >
+        <i
+            data-lucide="layers"
+            class="w-6 h-6 text-platinum group-hover:text-neon transition-colors group-hover:-translate-y-1"
+        ></i>
+        <span
+            class="text-[10px] font-mono text-gray-500 group-hover:text-neon uppercase tracking-widest transition-colors"
+            >Modules</span
+        >
+    </button>
+
+    <!-- Pricing -->
+    <button
+        onclick="lenis.scrollTo('#pricing')"
+        class="flex flex-col items-center gap-1 p-2 rounded-xl hover:bg-white/5 transition-all group w-16"
+    >
+        <i
+            data-lucide="calculator"
+            class="w-6 h-6 text-platinum group-hover:text-neon transition-colors group-hover:-translate-y-1"
+        ></i>
+        <span
+            class="text-[10px] font-mono text-gray-500 group-hover:text-neon uppercase tracking-widest transition-colors"
+            >Pricing</span
+        >
+    </button>
+
+    <!-- ACTION BUTTON -->
+    <div class="relative group" id="connect-wrapper">
+        <button
+            onclick="toggleConnect()"
+            class="w-16 h-16 -mt-8 bg-neon/10 border border-neon rounded-full flex items-center justify-center shadow-[0_0_20px_rgba(0,240,255,0.4)] hover:scale-105 transition-transform hover:shadow-[0_0_30px_rgba(0,240,255,0.6)]"
+        >
+            <i data-lucide="zap" class="w-8 h-8 text-neon"></i>
+        </button>
+        <!-- Expandable Options -->
+        <div
+            id="connect-options"
+            class="absolute bottom-full left-1/2 -translate-x-1/2 mb-4 flex gap-3 opacity-0 pointer-events-none transform translate-y-4 transition-all duration-300"
+        >
+            <a
+                href="https://wa.me/6285804155383?text=Halo%20Aivoric,%20saya%20tertarik%20dengan%20demo%20AI%20Automation."
+                target="_blank"
+                class="w-12 h-12 rounded-full bg-[#25D366]/20 border border-[#25D366] flex items-center justify-center hover:scale-110 transition-transform backdrop-blur-md shadow-lg"
+                title="WhatsApp"
+            >
+                <i data-lucide="message-circle" class="w-5 h-5 text-[#25D366]"
+                ></i>
+            </a>
+            <a
+                href="mailto:deapnvelkang@gmail.com?subject=Consultation%20Request%20-%20Aivoric%20AI%20Enterprise"
+                class="w-12 h-12 rounded-full bg-neon/20 border border-neon flex items-center justify-center hover:scale-110 transition-transform backdrop-blur-md shadow-lg"
+                title="Email"
+            >
+                <i data-lucide="mail" class="w-5 h-5 text-neon"></i>
+            </a>
+        </div>
+    </div>
+</nav>
+
+<script is:inline>
+    function toggleConnect() {
+        const options = document.getElementById("connect-options");
+        if (options.classList.contains("opacity-0")) {
+            options.classList.remove(
+                "opacity-0",
+                "pointer-events-none",
+                "translate-y-4",
+            );
+        } else {
+            options.classList.add(
+                "opacity-0",
+                "pointer-events-none",
+                "translate-y-4",
+            );
+        }
+    }
+</script>

@@ -1,0 +1,152 @@
+---
+// Portfolio Showcase with Interactive Filters
+---
+
+<section id="showcase" class="py-24 px-6 md:px-12 bg-void">
+    <div class="max-w-7xl mx-auto">
+        <h2 class="text-3xl md:text-5xl font-bold mb-8 text-center">
+            Selected <span class="text-neon">Works</span>
+        </h2>
+
+        <!-- Filters -->
+        <div class="flex justify-center gap-4 mb-12 flex-wrap">
+            <button
+                onclick="filterPortfolio('all')"
+                class="port-filter active px-6 py-2 rounded-full border border-neon/50 bg-neon/10 text-neon font-mono text-xs uppercase tracking-wider hover:bg-neon hover:text-void transition-all"
+                >ALL</button
+            >
+            <button
+                onclick="filterPortfolio('bot')"
+                class="port-filter px-6 py-2 rounded-full border border-white/10 text-gray-400 font-mono text-xs uppercase tracking-wider hover:border-neon hover:text-neon transition-all"
+                >AI Chatbot</button
+            >
+            <button
+                onclick="filterPortfolio('web')"
+                class="port-filter px-6 py-2 rounded-full border border-white/10 text-gray-400 font-mono text-xs uppercase tracking-wider hover:border-neon hover:text-neon transition-all"
+                >Web System</button
+            >
+        </div>
+
+        <!-- Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="portfolio-grid">
+            <!-- Project 1 -->
+            <div
+                class="port-item bot glass-card rounded-xl overflow-hidden group h-[300px] relative"
+            >
+                <div
+                    class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent z-10"
+                >
+                </div>
+                <img
+                    src="https://images.unsplash.com/photo-1531746790731-6c087fecd65a?q=80&w=1000"
+                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    alt="Auto-Sales Agent Project"
+                />
+                <div class="absolute bottom-0 left-0 p-6 z-20">
+                    <span
+                        class="text-[10px] font-mono text-neon bg-neon/10 px-2 py-1 rounded border border-neon/20 mb-2 inline-block"
+                        >AI CHATBOT</span
+                    >
+                    <h3 class="text-xl font-bold text-white">
+                        Auto-Sales Agent
+                    </h3>
+                    <p class="text-gray-400 text-xs mt-1">
+                        Untuk Klinik Kecantikan (Omzet +40%)
+                    </p>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div
+                class="port-item web glass-card rounded-xl overflow-hidden group h-[300px] relative"
+            >
+                <div
+                    class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent z-10"
+                >
+                </div>
+                <img
+                    src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1000"
+                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    alt="Logistics ERP Project"
+                />
+                <div class="absolute bottom-0 left-0 p-6 z-20">
+                    <span
+                        class="text-[10px] font-mono text-purple-400 bg-purple-400/10 px-2 py-1 rounded border border-purple-400/20 mb-2 inline-block"
+                        >DASHBOARD</span
+                    >
+                    <h3 class="text-xl font-bold text-white">Logistics ERP</h3>
+                    <p class="text-gray-400 text-xs mt-1">
+                        Sistem tracking armada real-time.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div
+                class="port-item bot glass-card rounded-xl overflow-hidden group h-[300px] relative"
+            >
+                <div
+                    class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent z-10"
+                >
+                </div>
+                <img
+                    src="https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=1000"
+                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    alt="Customer Support 24/7 Project"
+                />
+                <div class="absolute bottom-0 left-0 p-6 z-20">
+                    <span
+                        class="text-[10px] font-mono text-neon bg-neon/10 px-2 py-1 rounded border border-neon/20 mb-2 inline-block"
+                        >AI INTEGRATION</span
+                    >
+                    <h3 class="text-xl font-bold text-white">
+                        Customer Support 24/7
+                    </h3>
+                    <p class="text-gray-400 text-xs mt-1">
+                        Menggantikan 3 Shift CS manusia.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script is:inline>
+    function filterPortfolio(category) {
+        const items = document.querySelectorAll(".port-item");
+        const buttons = document.querySelectorAll(".port-filter");
+
+        // Update Buttons
+        buttons.forEach((btn) => {
+            if (
+                btn.textContent.toLowerCase().includes(category) ||
+                (category === "all" && btn.innerText === "ALL")
+            ) {
+                btn.classList.add("bg-neon/10", "text-neon", "border-neon/50");
+                btn.classList.remove("text-gray-400", "border-white/10");
+            } else {
+                btn.classList.remove(
+                    "bg-neon/10",
+                    "text-neon",
+                    "border-neon/50",
+                );
+                btn.classList.add("text-gray-400", "border-white/10");
+            }
+        });
+
+        // Filter Items
+        items.forEach((item) => {
+            if (category === "all" || item.classList.contains(category)) {
+                item.style.display = "block";
+                setTimeout(() => {
+                    item.style.opacity = "1";
+                    item.style.transform = "scale(1)";
+                }, 50);
+            } else {
+                item.style.opacity = "0";
+                item.style.transform = "scale(0.9)";
+                setTimeout(() => (item.style.display = "none"), 300);
+            }
+        });
+    }
+</script>
